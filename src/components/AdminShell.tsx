@@ -16,6 +16,7 @@ import {
   MapPin,
   Settings,
   ShoppingBag,
+  MessageSquareHeart,
   Users,
   ShieldCheck,
   KeyRound,
@@ -42,6 +43,7 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
       items: [
         { href: "/", label: t.navOverview, icon: LayoutDashboard },
         { href: "/orders", label: t.navOrders, icon: ShoppingBag },
+        { href: "/reviews", label: t.navReviews, icon: MessageSquareHeart },
       ],
     },
     {

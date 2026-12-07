@@ -41,6 +41,7 @@ export const dict = {
     // Nav & Pages
     navOverview: "Overview",
     navOrders: "Orders",
+    navReviews: "Customer Reviews",
     navProducts: "All Products",
     navMeals: "Healthy Meals",
     navEquipment: "Equipment",
@@ -154,6 +155,7 @@ export const dict = {
     // Nav & Pages
     navOverview: "نظرة عامة",
     navOrders: "الطلبات",
+    navReviews: "تقييمات العملاء",
     navProducts: "كل المنتجات",
     navMeals: "الوجبات الصحية",
     navEquipment: "المعدات الرياضية",
