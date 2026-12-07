@@ -66,7 +66,7 @@ export function SliderForm({ initial }: { initial?: SliderPayload | null }) {
   };
 
   return (
-    <form onSubmit={handleSubmit} className="max-w-3xl space-y-6">
+    <form onSubmit={handleSubmit} className="w-full space-y-6">
       <SectionHeader
         title={initial ? t.editSlider : t.addSlider}
         subtitle={t.slidersSub}

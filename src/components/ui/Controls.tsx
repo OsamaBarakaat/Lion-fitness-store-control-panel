@@ -295,6 +295,7 @@ export function ImageUrlInput({
         <div className="flex flex-col sm:flex-row gap-2">
           <input
             type="text"
+            dir="ltr"
             value={value}
             onChange={(e) => onChange(e.target.value)}
             placeholder={placeholder}
@@ -361,7 +362,7 @@ export function ImageUrlInput({
               alt="Current image"
               className="h-12 w-12 rounded-lg object-cover bg-[#111611] border border-[#1F2B1F]"
             />
-            <span className="truncate text-[11px] text-[#94A394]">{value}</span>
+            <span dir="ltr" className="truncate text-[11px] text-[#94A394]">{value}</span>
           </div>
         )}
       </div>

@@ -93,7 +93,7 @@ export function RoleForm({ initial }: { initial?: RolePayload | null }) {
   };
 
   return (
-    <form onSubmit={handleSubmit} className="max-w-4xl space-y-6">
+    <form onSubmit={handleSubmit} className="w-full space-y-6">
       <SectionHeader
         title={
           initial

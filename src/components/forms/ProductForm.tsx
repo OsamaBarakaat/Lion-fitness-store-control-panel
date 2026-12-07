@@ -219,7 +219,7 @@ export function ProductForm({
   };
 
   return (
-    <form onSubmit={handleSubmit} className="max-w-4xl space-y-6">
+    <form onSubmit={handleSubmit} className="w-full space-y-6">
       <SectionHeader
         title={initialProduct ? t.editProduct : t.newProduct}
         subtitle={t.productsSub}

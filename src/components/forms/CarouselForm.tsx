@@ -87,7 +87,7 @@ export function CarouselForm({
   };
 
   return (
-    <form onSubmit={handleSubmit} className="max-w-3xl space-y-6">
+    <form onSubmit={handleSubmit} className="w-full space-y-6">
       <SectionHeader
         title={initial ? t.editSlide : t.addSlide}
         subtitle={t.carouselsSub}
