@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+    <defs><linearGradient id="g1" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#1e293b"/><stop offset="100%" stop-color="#0B3D1C"/></linearGradient></defs>
+    <rect width="400" height="400" rx="24" fill="#F3F8F1"/>
+    <circle cx="200" cy="200" r="145" fill="#0B7A2F" opacity="0.06"/>
+    
+      <rect x="55" y="45" width="290" height="310" rx="14" fill="#ffffff" stroke="#151515" stroke-width="4"/>
+      <text x="75" y="88" fill="#151515" font-family="Arial,sans-serif" font-weight="900" font-size="24">Nutrition Facts</text>
+      <rect x="75" y="102" width="250" height="8" fill="#151515"/>
+      <text x="75" y="130" fill="#464646" font-family="Arial,sans-serif" font-weight="700" font-size="13">Micronized 200 Mesh</text>
+      <rect x="75" y="144" width="250" height="3" fill="#151515"/>
+      <text x="75" y="172" fill="#151515" font-family="Arial,sans-serif" font-weight="800" font-size="14">5,000mg Pure Creatine Monohydrate</text>
+      <rect x="75" y="186" width="250" height="2" fill="#e5e7eb"/>
+      <text x="75" y="214" fill="#0B7A2F" font-family="Arial,sans-serif" font-weight="800" font-size="14">100% Certified Authentic</text>
+      <rect x="75" y="228" width="250" height="2" fill="#e5e7eb"/>
+      <rect x="75" y="255" width="250" height="65" rx="10" fill="#F3F8F1"/>
+      <text x="200" y="294" text-anchor="middle" fill="#0B3D1C" font-family="Arial,sans-serif" font-weight="800" font-size="14">VERIFIED LAB TESTED</text>
+    
+  </svg>

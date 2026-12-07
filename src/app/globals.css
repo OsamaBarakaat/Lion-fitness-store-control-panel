@@ -1,0 +1,58 @@
+@import "tailwindcss";
+
+:root {
+  --lf-primary: #0B7A2F;
+  --lf-deep: #0B3D1C;
+  --lf-accent: #D9FF00;
+  --lf-volt: #D9FF00;
+  --lf-obsidian: #070A07;
+  --lf-surface: #111611;
+  --lf-surface-2: #161E16;
+  --lf-neon: #24D800;
+  --lf-border: #1F2B1F;
+  --lf-text: #E5EAE5;
+  --lf-text-light: #94A394;
+}
+
+@theme inline {
+  --color-lf-primary: var(--lf-primary);
+  --color-lf-deep: var(--lf-deep);
+  --color-lf-accent: var(--lf-accent);
+  --color-lf-light: var(--lf-surface-2);
+  --color-lf-border: var(--lf-border);
+  --color-lf-text: var(--lf-text);
+  --color-lf-muted: var(--lf-text-light);
+  --font-sans: var(--font-alexandria), var(--font-manrope), Arial, Helvetica, sans-serif;
+}
+
+html,
+body {
+  background-color: #070A07;
+  color: #E5EAE5;
+  font-family: var(--font-alexandria), var(--font-manrope), Arial, Helvetica, sans-serif;
+}
+
+button,
+[role="button"],
+a,
+select {
+  cursor: pointer;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #070A07;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #1F2B1F;
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #0B7A2F;
+}
