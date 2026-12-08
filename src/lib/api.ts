@@ -19,7 +19,8 @@ export function setStoredToken(token: string | null) {
 
 export async function apiFetch<T = unknown>(
   path: string,
-  options: RequestInit = {}
+  options: RequestInit = {},
+  retries = 1
 ): Promise<T> {
   const token = getStoredToken();
   const headers: Record<string, string> = {
@@ -30,13 +31,30 @@ export async function apiFetch<T = unknown>(
     ...(options.headers as Record<string, string> | undefined),
   };
 
-  const res = await fetch(`${API_URL}${path}`, {
-    ...options,
-    headers,
-    cache: "no-store",
-  });
+  let res: Response;
+  try {
+    res = await fetch(`${API_URL}${path}`, {
+      ...options,
+      headers,
+      cache: "no-store",
+    });
+  } catch (err) {
+    if (retries > 0 && (!options.method || options.method === "GET")) {
+      await new Promise((r) => setTimeout(r, 700));
+      return apiFetch<T>(path, options, retries - 1);
+    }
+    throw err;
+  }
 
   if (!res.ok) {
+    if (
+      res.status >= 500 &&
+      retries > 0 &&
+      (!options.method || options.method === "GET")
+    ) {
+      await new Promise((r) => setTimeout(r, 700));
+      return apiFetch<T>(path, options, retries - 1);
+    }
     let message = `Request failed (${res.status})`;
     try {
       const errBody = await res.json();
