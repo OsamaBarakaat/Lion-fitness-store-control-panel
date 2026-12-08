@@ -19,6 +19,7 @@ import {
   ShoppingBag,
   MessageSquareHeart,
   Users,
+  UserCheck,
   ShieldCheck,
   KeyRound,
   Globe,
@@ -127,6 +128,11 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
     {
       title: { en: "Access & Security", ar: "الحسابات والأمان" },
       items: [
+        {
+          href: "/customers",
+          label: locale === "ar" ? "العملاء" : "Customers",
+          icon: UserCheck,
+        },
         { href: "/users", label: t.navUsers, icon: Users },
         { href: "/roles", label: t.navRoles, icon: ShieldCheck },
         {
