@@ -14,6 +14,7 @@ import {
 import { SliderPayload } from "@/components/forms/SliderForm";
 
 interface SiteSettings {
+  showPreloader: boolean;
   showHeroCarousel: boolean;
   showAnnouncementSlider: boolean;
   showPromoPosters: boolean;
@@ -96,6 +97,20 @@ export default function SlidersPage() {
               : "Master Visibility Switches (Appear / Hide for Users)"}
           </h2>
           <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
+            <ToggleSwitch
+              checked={settings.showPreloader ?? true}
+              onChange={(v) => updateToggle("showPreloader", v)}
+              label={
+                locale === "ar"
+                  ? "إظهار شاشة التحميل (Preloader)"
+                  : "Show Homepage Preloader Screen"
+              }
+              description={
+                locale === "ar"
+                  ? "شاشة اللوجو باللون الأصفر في الصفحة الرئيسية أثناء تحميل المنتجات"
+                  : "Full-screen brand logo splash on homepage while products load"
+              }
+            />
             <ToggleSwitch
               checked={settings.showAnnouncementSlider}
               onChange={(v) => updateToggle("showAnnouncementSlider", v)}

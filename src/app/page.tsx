@@ -25,6 +25,7 @@ import {
 
 interface StorefrontSummary {
   settings: {
+    showPreloader?: boolean;
     showHeroCarousel: boolean;
     showAnnouncementSlider: boolean;
     showPromoPosters: boolean;
@@ -293,6 +294,20 @@ export default function DashboardPage() {
             </Link>
           </div>
           <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
+            <ToggleSwitch
+              checked={data.settings.showPreloader ?? true}
+              onChange={(v) => toggleSetting("showPreloader", v)}
+              label={
+                locale === "ar"
+                  ? "إظهار شاشة التحميل (Preloader)"
+                  : "Show Homepage Preloader Animation"
+              }
+              description={
+                locale === "ar"
+                  ? "شاشة اللوجو باللون الأصفر في الصفحة الرئيسية أثناء تحميل المنتجات"
+                  : "Full-screen brand logo splash that animates into the header on homepage load"
+              }
+            />
             <ToggleSwitch
               checked={data.settings.showAnnouncementSlider}
               onChange={(v) => toggleSetting("showAnnouncementSlider", v)}
