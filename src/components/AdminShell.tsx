@@ -1,8 +1,8 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import {
   LayoutDashboard,
   Package,
@@ -33,9 +33,58 @@ import { dict } from "@/lib/i18n";
 
 export function AdminShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
-  const { locale, toggleLocale, user, logout } = useAdmin();
+  const router = useRouter();
+  const { locale, toggleLocale, user, authLoading, logout } = useAdmin();
   const [mobileOpen, setMobileOpen] = useState(false);
   const t = dict[locale];
+
+  const isSuperAdmin = Boolean(
+    user &&
+      (user.email?.toLowerCase() === "lion@admin.com" ||
+        user.role === "SUPER_ADMIN")
+  );
+  const isAuthRoute = pathname === "/auth";
+
+  useEffect(() => {
+    if (authLoading) return;
+    if (!isSuperAdmin && !isAuthRoute) {
+      router.replace("/auth");
+    }
+  }, [authLoading, isSuperAdmin, isAuthRoute, router]);
+
+  if (!isAuthRoute && (authLoading || !isSuperAdmin)) {
+    return (
+      <div className="min-h-screen flex items-center justify-center bg-[#070A07] text-[#E5EAE5]">
+        <div className="flex flex-col items-center gap-3">
+          <span className="h-8 w-8 animate-spin rounded-full border-2 border-[#D9FF00]/30 border-t-[#D9FF00]" />
+          <p className="text-xs font-bold text-[#94A394]">
+            {locale === "ar" ? "جاري التحقق من صلاحية الدخول..." : "Verifying Super Admin access..."}
+          </p>
+        </div>
+      </div>
+    );
+  }
+
+  if (isAuthRoute && !isSuperAdmin) {
+    return (
+      <div className="min-h-screen flex flex-col bg-[#070A07] text-[#E5EAE5]">
+        <header className="flex items-center justify-between border-b border-[#1F2B1F] bg-[#0B0F0B]/90 px-6 py-3">
+          <LionLogo />
+          <button
+            type="button"
+            onClick={toggleLocale}
+            className="inline-flex items-center gap-1.5 rounded-full border border-[#243424] bg-[#111611] px-3.5 py-1.5 text-xs font-bold text-[#D9FF00] hover:bg-[#161E16] transition cursor-pointer"
+          >
+            <Globe className="h-3.5 w-3.5" />
+            <span>{locale === "en" ? "العربية" : "English"}</span>
+          </button>
+        </header>
+        <main className="flex-1 flex items-center justify-center p-4 sm:p-8">
+          {children}
+        </main>
+      </div>
+    );
+  }
 
   const NAV_GROUPS = [
     {
