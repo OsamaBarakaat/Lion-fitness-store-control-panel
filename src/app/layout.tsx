@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { cookies } from "next/headers";
 import { Alexandria, Manrope } from "next/font/google";
 import "./globals.css";
 import { AdminProvider } from "@/context/AdminContext";
@@ -22,19 +23,24 @@ export const metadata: Metadata = {
     "Full command center for Lion Fitness Store: Products, Meals, Equipment, Categories, Bundles, Sliders, Carousels, Branches, Contacts & Auth.",
 };
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const cookieStore = await cookies();
+  const cookieLocale = cookieStore.get("lf_admin_locale")?.value;
+  const initialLocale = cookieLocale === "ar" ? "ar" : "en";
+  const initialDir = initialLocale === "ar" ? "rtl" : "ltr";
+
   return (
     <html
-      lang="en"
-      dir="ltr"
+      lang={initialLocale}
+      dir={initialDir}
       className={`${alexandria.variable} ${manrope.variable} h-full antialiased`}
     >
       <body className="min-h-full bg-[#070A07] text-[#E5EAE5]">
-        <AdminProvider>
+        <AdminProvider initialLocale={initialLocale}>
           <AdminShell>{children}</AdminShell>
         </AdminProvider>
       </body>

@@ -42,8 +42,14 @@ const AdminContext = createContext<AdminContextValue | null>(null);
 
 const LOCALE_KEY = "lf_admin_locale";
 
-export function AdminProvider({ children }: { children: React.ReactNode }) {
-  const [locale, setLocale] = useState<Locale>("en");
+export function AdminProvider({
+  children,
+  initialLocale = "en",
+}: {
+  children: React.ReactNode;
+  initialLocale?: Locale;
+}) {
+  const [locale, setLocale] = useState<Locale>(initialLocale);
   const [user, setUser] = useState<AdminUser | null>(null);
   const [authLoading, setAuthLoading] = useState(true);
   const [toasts, setToasts] = useState<ToastMessage[]>([]);
@@ -51,15 +57,23 @@ export function AdminProvider({ children }: { children: React.ReactNode }) {
   const dir = locale === "ar" ? "rtl" : "ltr";
 
   useEffect(() => {
+    const hasCookie = document.cookie
+      .split(";")
+      .some((c) => c.trim().startsWith("lf_admin_locale="));
     const saved = localStorage.getItem(LOCALE_KEY);
-    if (saved === "ar" || saved === "en") {
+    if (!hasCookie && (saved === "ar" || saved === "en")) {
       setLocale(saved);
+      document.cookie = `lf_admin_locale=${saved}; path=/; max-age=31536000; SameSite=Lax`;
     }
   }, []);
 
   useEffect(() => {
     document.documentElement.lang = locale;
     document.documentElement.dir = dir;
+    try {
+      localStorage.setItem(LOCALE_KEY, locale);
+      document.cookie = `lf_admin_locale=${locale}; path=/; max-age=31536000; SameSite=Lax`;
+    } catch {}
   }, [locale, dir]);
 
   const notify = (text: string, type: "success" | "error" = "success") => {
