@@ -61,9 +61,13 @@ export default function OrdersPage() {
     try {
       setOrders(await apiFetch<Order[]>("/orders"));
     } catch (e) {
-      const msg = e instanceof Error ? e.message : "Failed to load orders";
+      const msg =
+        e instanceof Error
+          ? e.message
+          : locale === "ar"
+            ? "تعذر تحميل الطلبات، يرجى المحاولة مرة أخرى."
+            : "Unable to load orders. Please try again.";
       setError(msg);
-      notify(msg, "error");
     } finally {
       setLoading(false);
     }

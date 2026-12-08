@@ -19,8 +19,7 @@ export function setStoredToken(token: string | null) {
 
 export async function apiFetch<T = unknown>(
   path: string,
-  options: RequestInit = {},
-  retries = 1
+  options: RequestInit = {}
 ): Promise<T> {
   const token = getStoredToken();
   const headers: Record<string, string> = {
@@ -38,24 +37,14 @@ export async function apiFetch<T = unknown>(
       headers,
       cache: "no-store",
     });
-  } catch (err) {
-    if (retries > 0 && (!options.method || options.method === "GET")) {
-      await new Promise((r) => setTimeout(r, 700));
-      return apiFetch<T>(path, options, retries - 1);
-    }
-    throw err;
+  } catch {
+    throw new Error(
+      "Cannot connect to the server right now. Please check that the backend is running."
+    );
   }
 
   if (!res.ok) {
-    if (
-      res.status >= 500 &&
-      retries > 0 &&
-      (!options.method || options.method === "GET")
-    ) {
-      await new Promise((r) => setTimeout(r, 700));
-      return apiFetch<T>(path, options, retries - 1);
-    }
-    let message = `Request failed (${res.status})`;
+    let message = "Unable to complete request. Please try again.";
     try {
       const errBody = await res.json();
       if (errBody?.message) {
@@ -65,6 +54,10 @@ export async function apiFetch<T = unknown>(
       }
     } catch {
       // ignore json parse error
+    }
+    if (message.toLowerCase() === "internal server error") {
+      message =
+        "The server is temporarily busy. Please try again in a moment.";
     }
     throw new Error(message);
   }
